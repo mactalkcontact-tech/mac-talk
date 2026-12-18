@@ -646,7 +646,7 @@ export default function PodcastExplorer({ initialSlug }: { initialSlug?: string 
             <button type="button" className={activePlaylist === "favorites" ? "active" : ""} onClick={() => setActivePlaylist("favorites")}>♥ Favorite Podcasts <span style={{ opacity: .65 }}>({favoriteItems.length})</span></button>
             {hostPlaylists.map((group) => <button key={group.id} type="button" className={activePlaylist === group.id ? "active" : ""} onClick={() => setActivePlaylist(group.id)}>▤ {group.label} <span style={{ opacity: .65 }}>({group.items.length})</span></button>)}
           </div>
-          <div className="px-sidebar-head" style={{ marginTop: 18 }}><div><span className="px-eyebrow">BROWSE</span><h2>{view === "discover" ? "Discover" : "All Podcasts"}</h2></div><span className="px-total">{playlistFiltered.length}</span></div>
+<div className="px-sidebar-head" style={{ marginTop: 18 }}><div><span className="px-eyebrow">BROWSE</span><h2>All Podcasts</h2></div><span className="px-total">{playlistFiltered.length}</span></div>
           <label className="px-search"><span>⌕</span><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search title, topic, host…" aria-label="Search podcasts"/><kbd>⌘ K</kbd></label>
           <div className="px-filters" aria-label="Filter by topic">{topics.map((value) => <button key={value} type="button" className={topic === value ? "active" : ""} onClick={() => setTopic(value)}>{value === "all" ? "All topics" : value}</button>)}</div>
           <div className="px-list">{playlistFiltered.map((item) => <button type="button" key={item.key} onClick={() => choose(item)} className={`px-list-item ${selected?.key === item.key ? "selected" : ""}`}>
