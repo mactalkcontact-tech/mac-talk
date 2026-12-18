@@ -600,7 +600,7 @@ export default function PodcastExplorer({ initialSlug }: { initialSlug?: string 
                 </div>
                 <div className="px-live-panel">
                   <div className="px-live-icon">{isLive ? "●" : "◷"}</div><div className="px-live-copy"><strong>{isLive ? "This podcast is live" : isUpcoming ? "A live session is scheduled" : "Live audio sessions"}</strong><span>{isLive ? "Join the conversation while it is happening." : isUpcoming ? `Scheduled ${live?.scheduled_at ? new Date(live.scheduled_at).toLocaleString() : "soon"}.` : "Check back for the next live conversation."}</span></div>
-                  {live?.join_url && (isLive || isUpcoming) ? <a className="px-join" href={live.join_url} target="_blank" rel="noreferrer">{isLive ? "Join Live" : "View Session"} <span>↗</span></a> : <span className="px-not-live">{isLive ? "Join link unavailable" : "Not live"}</span>}
+                  {live?.id && (isLive || isUpcoming) ? <a className="px-join" href={`/live-listen?session=${encodeURIComponent(live.id)}`} target="_blank" rel="noreferrer">{isLive ? "Join Live" : "View Session"} <span>↗</span></a> : <span className="px-not-live">{isLive ? "Join link unavailable" : "Not live"}</span>}
                 </div>
               </>}
               <section aria-label="Podcast ratings and comments" style={{ marginTop: 28, paddingTop: 22, borderTop: "1px solid rgba(127,145,170,.25)" }}>

@@ -976,9 +976,8 @@ function cover(session) {
 ========================================= */
 
 function liveCard(session) {
-  const joinUrl = validHttpUrl(session.join_url || "")
-    ? session.join_url
-    : "";
+  // Always use the React listener route; ignore legacy URLs stored in Supabase.
+  const joinUrl = `/live-listen?session=${encodeURIComponent(session.id)}`;
   const startedAt = session.started_at || "";
   const elapsed = startedAt ? Math.max(0, Date.now() - new Date(startedAt).getTime()) : 0;
   const hasStart = Boolean(startedAt && Number.isFinite(new Date(startedAt).getTime()));
@@ -1075,9 +1074,8 @@ function endedCard(session) {
 }
 
 function upcomingCard(session) {
-  const joinUrl = validHttpUrl(session.join_url || "")
-    ? session.join_url
-    : "";
+  // Always use the React listener route; ignore legacy URLs stored in Supabase.
+  const joinUrl = `/live-listen?session=${encodeURIComponent(session.id)}`;
 
   return `
     <article class="upcoming-card" data-live-id="${safe(session.id)}">
