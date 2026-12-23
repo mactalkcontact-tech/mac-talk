@@ -478,6 +478,85 @@ export default function PodcastExplorer({ initialSlug }: { initialSlug?: string 
         /* Podcast titles in the library list are black in light mode; cover artwork text stays white. */
         .px-shell[data-px-theme="light"] .px-list-item .px-list-info strong,
         .px-shell[data-px-theme="light"] .px-list-info strong { color:#000000 !important; text-shadow:none !important; }
+
+        /* Responsive layout: keep every control readable and reachable on phones. */
+        .px-shell { width:100%; max-width:100%; min-width:0; overflow-x:clip; }
+        .px-shell *, .px-shell *::before, .px-shell *::after { box-sizing:border-box; }
+        .px-shell .px-topbar { flex-wrap:wrap; }
+        .px-shell .px-heading { min-width:0; }
+        .px-shell .px-layout { min-width:0; }
+        .px-shell .px-feature, .px-shell .px-sidebar { min-width:0; }
+        .px-shell .px-cover { background-size:cover; background-position:center; }
+        .px-shell .px-description,
+        .px-shell .px-person strong,
+        .px-shell .px-list-info strong { overflow-wrap:anywhere; }
+        .px-shell .px-search { min-width:0; }
+        .px-shell .px-search input { min-width:0; width:100%; }
+        .px-shell .px-list-item { min-width:0; }
+        .px-shell button, .px-shell a { -webkit-tap-highlight-color:transparent; }
+        @media (max-width: 900px) {
+          .px-shell .px-layout { grid-template-columns:minmax(0,1fr) !important; }
+          .px-shell .px-sidebar { position:static !important; width:100%; }
+          .px-shell .px-sidebar .px-list { max-height:520px; overflow-y:auto; }
+          .px-shell section[aria-label="Discover podcasts"] { grid-template-columns:minmax(0,1fr) !important; }
+          .px-shell section[aria-label="Discover podcasts"] > aside { position:static !important; width:100%; }
+        }
+        @media (max-width: 600px) {
+          .px-shell { padding-left:14px !important; padding-right:14px !important; }
+          .px-shell .px-topbar { align-items:flex-start; gap:10px; padding-top:12px; }
+          .px-shell .px-brand { flex:0 0 auto; font-size:23px; }
+          .px-shell .px-breadcrumb { order:3; flex:1 0 100%; font-size:12px; }
+          .px-shell .px-topbar-actions { order:4; width:100%; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+          .px-shell .px-topbar-actions button { min-width:0; min-height:42px; padding:9px 10px; font-size:12px; white-space:normal; }
+          .px-shell .px-topbar-login { margin-left:auto; min-height:40px; padding:9px 13px; }
+          .px-shell .px-heading { display:flex; flex-direction:column; align-items:flex-start; gap:12px; margin-top:22px; }
+          .px-shell .px-heading h1 { font-size:clamp(30px,9vw,43px); line-height:1.08; }
+          .px-shell .px-heading p { font-size:14px; line-height:1.5; }
+          .px-shell .px-count { display:flex; align-items:baseline; gap:7px; }
+          .px-shell .px-cover { min-height:340px; height: min(112vw, 460px) !important; border-radius:16px; }
+          .px-shell .px-cover-top { left:12px !important; right:12px !important; top:12px !important; gap:7px; flex-wrap:wrap; }
+          .px-shell .px-cover-top .px-pill,
+          .px-shell .px-cover-top .px-live-state { font-size:10px; max-width:100%; }
+          .px-shell .px-cover-bottom { left:15px !important; right:15px !important; bottom:104px !important; }
+          .px-shell .px-cover-bottom h2 { font-size:clamp(23px,7vw,34px); line-height:1.12; overflow-wrap:anywhere; }
+          .px-shell .px-cover > button { width:62px !important; height:62px !important; font-size:24px !important; }
+          .px-shell .px-cover > div[style*="rgba(8,10,16"] { left:10px !important; right:10px !important; bottom:10px !important; padding:9px 11px !important; }
+          .px-shell .px-feature-body { padding:17px 13px !important; }
+          .px-shell .px-feature-title { align-items:flex-start !important; flex-direction:column !important; gap:9px !important; }
+          .px-shell .px-feature-title h2 { font-size:23px !important; line-height:1.2; overflow-wrap:anywhere; }
+          .px-shell .px-people { display:grid !important; grid-template-columns:minmax(0,1fr) !important; gap:12px !important; }
+          .px-shell .px-live-panel { align-items:flex-start !important; flex-wrap:wrap !important; gap:10px !important; }
+          .px-shell .px-live-copy { flex:1 1 calc(100% - 55px); min-width:0; }
+          .px-shell .px-join, .px-shell .px-not-live { margin-left:48px; }
+          .px-shell .px-sidebar { padding:15px !important; border-radius:15px; }
+          .px-shell .px-sidebar-head h2 { font-size:20px; }
+          .px-shell .px-filters { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:7px !important; }
+          .px-shell .px-filters button { min-width:0; text-align:left; white-space:normal; overflow-wrap:anywhere; padding:10px !important; font-size:12px; line-height:1.35; }
+          .px-shell .px-search { display:flex; align-items:center; gap:7px; width:100%; padding:10px 11px; }
+          .px-shell .px-search kbd { display:none; }
+          .px-shell .px-list { display:grid; gap:8px; }
+          .px-shell .px-list-item { display:grid !important; grid-template-columns:58px minmax(0,1fr) 18px !important; gap:10px !important; padding:9px !important; }
+          .px-shell .px-list-cover { width:58px !important; height:58px !important; }
+          .px-shell .px-list-info { min-width:0; }
+          .px-shell .px-list-info strong { font-size:13px; line-height:1.3; }
+          .px-shell .px-list-info small, .px-shell .px-list-info > span { font-size:10px; line-height:1.35; }
+          .px-shell section[aria-label="Discover podcasts"] > div { min-width:0; }
+          .px-shell section[aria-label="Discover podcasts"] > div > div:first-child { align-items:stretch !important; }
+          .px-shell section[aria-label="Discover podcasts"] h2 { font-size:25px !important; }
+          .px-shell section[aria-label="Discover podcasts"] input.px-search { max-width:none !important; width:100%; }
+          .px-shell section[aria-label="Discover podcasts"] div[style*="repeat(auto-fill"] { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:10px !important; }
+          .px-shell section[aria-label="Discover podcasts"] div[style*="repeat(auto-fill"] > button { padding:8px !important; }
+          .px-shell section[aria-label="Discover podcasts"] div[style*="repeat(auto-fill"] strong { font-size:12px !important; overflow-wrap:anywhere; }
+          .px-shell [aria-label="Podcast ratings and comments"] h3 { font-size:19px !important; }
+          .px-shell [aria-label="Podcast ratings and comments"] textarea { font-size:14px; }
+          .px-shell .px-footer { display:flex; flex-wrap:wrap; gap:9px 14px; font-size:11px; }
+          .px-shell .px-footer > * { min-width:0; }
+        }
+        @media (max-width: 360px) {
+          .px-shell .px-topbar-actions { grid-template-columns:1fr; }
+          .px-shell .px-filters { grid-template-columns:1fr !important; }
+          .px-shell section[aria-label="Discover podcasts"] div[style*="repeat(auto-fill"] { grid-template-columns:1fr !important; }
+        }
       `}</style>
       <header className="px-topbar">
         <a href="/" className="px-brand">Mac<span>&</span>Talk<span className="px-dot">.</span></a>
